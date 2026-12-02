@@ -258,7 +258,7 @@ spec:
                 - name: OPERATOR_IMAGE_NAME
                   value: registry.redhat.io/build-of-trustee/trustee-rhel9-operator@sha256:fd8b304527bfae293c54139629e187adb6f6a2f24cc7392081b7128e38be4b80
                 - name: KBS_IMAGE_NAME
-                  value: "registry.redhat.io/build-of-trustee/trustee-rhel9@sha256:7200170bab314f1670f58d2f1ef194295b5c6275c6e77a833f04ed10292bd50d"
+                  value: "registry.redhat.io/build-of-trustee/trustee-rhel9@sha256:bedfa25f12c20257a27d786df9a219cc633a0fa72935562ac7ced5a218f9596f"
                 - name: KBS_IMAGE_NAME_MICROSERVICES
                   value: ghcr.io/confidential-containers/key-broker-service:v0.21.0
                 - name: AS_IMAGE_NAME
@@ -367,7 +367,7 @@ spec:
     name: Red Hat
     url: https://github.com/confidential-containers
   relatedImages:
-  - image: registry.redhat.io/build-of-trustee/trustee-rhel9@sha256:7200170bab314f1670f58d2f1ef194295b5c6275c6e77a833f04ed10292bd50d
+  - image: registry.redhat.io/build-of-trustee/trustee-rhel9@sha256:bedfa25f12c20257a27d786df9a219cc633a0fa72935562ac7ced5a218f9596f
     name: trustee
   - image: registry.redhat.io/build-of-trustee/trustee-console-plugin-rhel9@sha256:7279a5099b936c36c4caf5fa184c982a6ca3f06aface04ef1742b2e4c0180dae
     name: trustee-console-plugin
