@@ -266,7 +266,7 @@ spec:
                 - name: RVPS_IMAGE_NAME
                   value: ghcr.io/confidential-containers/staged-images/rvps:latest
                 - name: CONSOLE_PLUGIN_IMAGE
-                  value: registry.redhat.io/build-of-trustee/trustee-console-plugin-rhel9@sha256:7279a5099b936c36c4caf5fa184c982a6ca3f06aface04ef1742b2e4c0180dae
+                  value: registry.redhat.io/build-of-trustee/trustee-console-plugin-rhel9@sha256:ccc2dff61bcdb54a8a78c9bfecf93ebb8f11a88a67d8d398fdcdfe9c4bad1fee
                 image: "registry.redhat.io/build-of-trustee/trustee-rhel9-operator@sha256:fd70ce6f7360c33d0f3711139f1dde75bcc64eab5fc6ddd5b437a94e48a583fe"
                 livenessProbe:
                   httpGet:
@@ -369,7 +369,7 @@ spec:
   relatedImages:
   - image: registry.redhat.io/build-of-trustee/trustee-rhel9@sha256:bedfa25f12c20257a27d786df9a219cc633a0fa72935562ac7ced5a218f9596f
     name: trustee
-  - image: registry.redhat.io/build-of-trustee/trustee-console-plugin-rhel9@sha256:7279a5099b936c36c4caf5fa184c982a6ca3f06aface04ef1742b2e4c0180dae
+  - image: registry.redhat.io/build-of-trustee/trustee-console-plugin-rhel9@sha256:ccc2dff61bcdb54a8a78c9bfecf93ebb8f11a88a67d8d398fdcdfe9c4bad1fee
     name: trustee-console-plugin
   replaces: trustee-operator.v1.2.1
   version: 1.3.0
