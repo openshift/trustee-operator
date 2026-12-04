@@ -1,4 +1,4 @@
-FROM registry.redhat.io/openshift4/ose-must-gather-rhel9:v4.19 as builder
+FROM registry.redhat.io/openshift4/ose-must-gather-rhel9:v4.22.0 as builder
 
 FROM registry.redhat.io/ubi9/ubi-minimal-pqc:9.9-1796135620
 
