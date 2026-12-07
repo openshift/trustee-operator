@@ -5,7 +5,7 @@ metadata:
     alm-examples: '[]'
     capabilities: Basic Install
     categories: "Security"
-    containerImage: "registry.redhat.io/build-of-trustee/trustee-rhel9-operator@sha256:c0ed8988330ea914794fb6d4e1be48ac4feff5d287fa55d239c23cfcd89fcf94"
+    containerImage: "registry.redhat.io/build-of-trustee/trustee-rhel9-operator@sha256:82265caf45b3d617b62985878a6f8c35cd9404b8911adab700a04807d7ba4686"
     createdAt: "2026-05-21T15:49:55Z"
     operatorframework.io/suggested-namespace: trustee-operator-system
     operators.operatorframework.io/builder: operator-sdk-v1.42.0
@@ -256,7 +256,7 @@ spec:
                     fieldRef:
                       fieldPath: metadata.namespace
                 - name: OPERATOR_IMAGE_NAME
-                  value: registry.redhat.io/build-of-trustee/trustee-rhel9-operator@sha256:c0ed8988330ea914794fb6d4e1be48ac4feff5d287fa55d239c23cfcd89fcf94
+                  value: registry.redhat.io/build-of-trustee/trustee-rhel9-operator@sha256:82265caf45b3d617b62985878a6f8c35cd9404b8911adab700a04807d7ba4686
                 - name: KBS_IMAGE_NAME
                   value: "registry.redhat.io/build-of-trustee/trustee-rhel9@sha256:93254c5b80d6cd517b16336e36cdaba22dd10691224895803db4ec7747ea6717"
                 - name: KBS_IMAGE_NAME_MICROSERVICES
@@ -267,7 +267,7 @@ spec:
                   value: ghcr.io/confidential-containers/staged-images/rvps:latest
                 - name: CONSOLE_PLUGIN_IMAGE
                   value: registry.redhat.io/build-of-trustee/trustee-console-plugin-rhel9@sha256:ccc2dff61bcdb54a8a78c9bfecf93ebb8f11a88a67d8d398fdcdfe9c4bad1fee
-                image: "registry.redhat.io/build-of-trustee/trustee-rhel9-operator@sha256:c0ed8988330ea914794fb6d4e1be48ac4feff5d287fa55d239c23cfcd89fcf94"
+                image: "registry.redhat.io/build-of-trustee/trustee-rhel9-operator@sha256:82265caf45b3d617b62985878a6f8c35cd9404b8911adab700a04807d7ba4686"
                 livenessProbe:
                   httpGet:
                     path: /healthz
