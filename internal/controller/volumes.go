@@ -40,6 +40,9 @@ func (r *KbsConfigReconciler) createSecretVolume(ctx context.Context, volumeName
 	if secretName == "" {
 		return nil, errors.New("Secret name hasn't been provided for volume " + volumeName)
 	}
+	if err := r.validateResourceNamespace(); err != nil {
+		return nil, err
+	}
 
 	r.log.Info("Retrieving details for ", "Secret.Name", secretName, "Secret.Namespace", r.namespace)
 	foundSecret := &corev1.Secret{}
@@ -64,6 +67,10 @@ func (r *KbsConfigReconciler) createSecretVolume(ctx context.Context, volumeName
 
 // Method to add KbsSecretResources to the KBS volumes
 func (r *KbsConfigReconciler) createKbsSecretResourcesVolume(ctx context.Context) ([]corev1.Volume, error) {
+	if err := r.validateResourceNamespace(); err != nil {
+		return nil, err
+	}
+
 	var secretVolumes []corev1.Volume
 	if r.kbsConfig.Spec.KbsSecretResources != nil {
 		for _, secretResource := range r.kbsConfig.Spec.KbsSecretResources {
@@ -93,6 +100,9 @@ func (r *KbsConfigReconciler) createKbsSecretResourcesVolume(ctx context.Context
 func (r *KbsConfigReconciler) createConfigMapVolume(ctx context.Context, volumeName string, configMapName string) (*corev1.Volume, error) {
 	if configMapName == "" {
 		return nil, errors.New("ConfigMap name hasn't been provided for volume " + volumeName)
+	}
+	if err := r.validateResourceNamespace(); err != nil {
+		return nil, err
 	}
 
 	r.log.Info("Retrieving details for ", "ConfigMap.Name", configMapName, "ConfigMap.Namespace", r.namespace)

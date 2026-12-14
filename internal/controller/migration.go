@@ -39,6 +39,10 @@ const (
 // migrateConfigMapsIfNeeded checks for old ConfigMap formats and migrates them automatically
 // This provides a seamless upgrade path from v1.1.0 to v1.2.0+
 func (r *KbsConfigReconciler) migrateConfigMapsIfNeeded(ctx context.Context) error {
+	if err := r.validateResourceNamespace(); err != nil {
+		return err
+	}
+
 	r.log.Info("Checking for ConfigMap migrations")
 
 	// Migrate KBS config TOML ConfigMap (most critical - has TOML structure changes)
@@ -95,6 +99,10 @@ func (r *KbsConfigReconciler) migrateConfigMapsIfNeeded(ctx context.Context) err
 // 3. On next reconciliation, merging plugins from backup into recreated v1.2 ConfigMap
 // 4. Deleting the backup ConfigMap after successful merge
 func (r *KbsConfigReconciler) migrateKbsConfigMap(ctx context.Context) error {
+	if err := r.validateResourceNamespace(); err != nil {
+		return err
+	}
+
 	configMap := &corev1.ConfigMap{}
 	err := r.Get(ctx, client.ObjectKey{
 		Namespace: r.namespace,
@@ -370,6 +378,10 @@ func transformPluginsToV12(pluginsSections []string) []string {
 // New format: reference_value with object structure (base64-encoded JSON values)
 // Example: {"svn": "eyJleHBpcmF0aW9uIjoiMjAyNy0wMS0wMVQwMDowMDowMFoiLCJ2YWx1ZSI6MX0="}
 func (r *KbsConfigReconciler) migrateRvpsConfigMap(ctx context.Context) error {
+	if err := r.validateResourceNamespace(); err != nil {
+		return err
+	}
+
 	configMap := &corev1.ConfigMap{}
 	err := r.Get(ctx, client.ObjectKey{
 		Namespace: r.namespace,
@@ -505,6 +517,9 @@ func (r *KbsConfigReconciler) migrateGpuAttestationPolicyConfigMap(ctx context.C
 func (r *KbsConfigReconciler) migrateGeneratedPolicyConfigMap(ctx context.Context, configMapName, description string) error {
 	if configMapName == "" {
 		return nil
+	}
+	if err := r.validateResourceNamespace(); err != nil {
+		return err
 	}
 
 	configMap := &corev1.ConfigMap{}
