@@ -251,24 +251,15 @@ function set_fbc_catalog_image() {
     latest_fbc_commit=$(git ls-remote https://github.com/openshift/trustee-fbc.git HEAD | cut -f 1)
     ocp_version=$(oc version --output json | jq '.openshiftVersion')
     image_prefix=quay.io/redhat-user-workloads/ose-osc-tenant
-    if [[ "$ocp_version" =~ 4\.15.* ]] ;
+    if [[ "$ocp_version" =~ 4\.21.* ]] ;
     then
-        FBC_IMAGE=$image_prefix/trustee-fbc-4-15/trustee-fbc-4-15
-    elif [[ "$ocp_version" =~ 4\.16.* ]] ;
+        FBC_IMAGE=$image_prefix/trustee-fbc-4-21
+    elif [[ "$ocp_version" =~ 4\.22.* ]] ;
     then
-        FBC_IMAGE=$image_prefix/trustee-fbc/trustee-fbc-4-16
-    elif [[ "$ocp_version" =~ 4\.17.* ]] ;
+        FBC_IMAGE=$image_prefix/trustee-fbc-4-22
+    elif [[ "$ocp_version" =~ 5\.0.* ]] ;
     then
-        FBC_IMAGE=$image_prefix/trustee-fbc-4-17
-    elif [[ "$ocp_version" =~ 4\.18.* ]] ;
-    then
-        FBC_IMAGE=$image_prefix/trustee-fbc-4-18
-    elif [[ "$ocp_version" =~ 4\.19.* ]] ;
-    then
-        FBC_IMAGE=$image_prefix/trustee-fbc-4-19
-    elif [[ "$ocp_version" =~ 4\.20.* ]] ;
-    then
-        FBC_IMAGE=$image_prefix/trustee-fbc-4-20
+        FBC_IMAGE=$image_prefix/trustee-fbc-5-0
     else
         echo "OCP version "$ocp_version" not supported yet!"
         exit 1

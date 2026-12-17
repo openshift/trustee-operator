@@ -16,12 +16,12 @@ One file is provided per supported OCP version.
 
 ## Usage
 
-1. Select the file matching your OCP version, e.g. `imageset-config-4.20.yaml`.
+1. Select the file matching your OCP version, e.g. `imageset-config-4.21.yaml`.
 
 2. Run `oc-mirror` to mirror all images to your internal registry:
 
    ```bash
-   oc-mirror --v2 --config imageset-config-4.20.yaml \
+   oc-mirror --v2 --config imageset-config-4.21.yaml \
      --workspace file://oc-mirror-workspace docker://<your-registry>
    ```
 
