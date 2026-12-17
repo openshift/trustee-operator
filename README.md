@@ -306,6 +306,13 @@ The default installation creates a sample K8s secret named `attestation-status` 
 Take a look at [patch-kbs-resources.yaml](config/samples/microservices/patch-kbs-resources.yaml) and update it
 with the K8s secrets that you want to deliver to clients via Trustee.
 
+#### Restricting KbsConfig to the operator namespace
+
+A `KbsConfig` is only reconciled when it lives in the operator's own namespace
+(`trustee-operator-system` by default). A `KbsConfig` created in any other
+namespace is ignored, so a namespace tenant cannot use the operator to read or
+mount the operator namespace's Secrets and ConfigMaps.
+
 #### IBM Secure Execution
 
 For IBM SE specific configuration, please refer to [ibmse.md](docs/ibmse.md).
