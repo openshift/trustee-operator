@@ -86,6 +86,11 @@ type PlatformCapabilities struct {
 	// config API (including the APIServer CR that carries the TLS profile) is
 	// available.
 	HasConfigAPI bool
+	// HasCSVAPI is true when operators.coreos.com is served, i.e. the cluster
+	// runs OLMv0 and ClusterServiceVersion objects exist. Building the manager
+	// cache resolves the REST mapping of every ByObject key, so the CSV cache
+	// entry may only be registered when this is true.
+	HasCSVAPI bool
 }
 
 // DetectPlatformCapabilities queries the cluster's API groups and reports which
@@ -144,6 +149,8 @@ func DetectPlatformCapabilities(ctx context.Context, config *rest.Config) (Platf
 				caps.HasRouteAPI = true
 			case "config.openshift.io":
 				caps.HasConfigAPI = true
+			case "operators.coreos.com":
+				caps.HasCSVAPI = true
 			}
 		}
 		return caps, nil
