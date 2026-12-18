@@ -35,7 +35,9 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	networkingv1 "k8s.io/api/networking/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
 	ctrl "sigs.k8s.io/controller-runtime"
@@ -179,6 +181,55 @@ func main() {
 		namespace = controller.KbsOperatorNamespace
 	}
 
+	// Cache key for the ClusterServiceVersion watched by the console plugin
+	// controller (see ConsolePluginReconciler.SetupWithManager). The GVK is
+	// spelled out here rather than shared with that code so the cache scope
+	// remains verifiable by static inspection of this file.
+	csvCacheKey := &unstructured.Unstructured{}
+	csvCacheKey.SetGroupVersionKind(schema.GroupVersionKind{
+		Group:   "operators.coreos.com",
+		Version: "v1alpha1",
+		Kind:    "ClusterServiceVersion",
+	})
+
+	cacheOptions := cache.Options{
+		ByObject: map[client.Object]cache.ByObject{
+			&appsv1.Deployment{}: {
+				Namespaces: map[string]cache.Config{
+					namespace: {},
+				},
+			},
+			&corev1.Service{}: {
+				Namespaces: map[string]cache.Config{
+					namespace: {},
+				},
+			},
+			&networkingv1.NetworkPolicy{}: {
+				Namespaces: map[string]cache.Config{
+					namespace: {},
+				},
+			},
+			// OLM copies every AllNamespaces CSV into every namespace, so a
+			// cluster-wide CSV informer scales with namespaces x operators and
+			// dwarfs the manager's memory limit. The console plugin controller
+			// only ever looks at CSVs of this operator, which live here.
+			csvCacheKey: {
+				Namespaces: map[string]cache.Config{
+					namespace: {},
+				},
+			},
+		},
+	}
+
+	// Building the cache resolves the REST mapping of every ByObject key, so
+	// leaving this entry in place on a cluster that does not serve the CSV API
+	// would stop the manager from starting. Those clusters do not run OLMv0, so
+	// there is no operator CSV to cache.
+	if !caps.HasCSVAPI {
+		setupLog.Info("ClusterServiceVersion API is not served, omitting its cache entry")
+		delete(cacheOptions.ByObject, csvCacheKey)
+	}
+
 	mgr, err := ctrl.NewManager(cfg, ctrl.Options{
 		Scheme:                 scheme,
 		Metrics:                metricsServerOptions,
@@ -197,25 +248,7 @@ func main() {
 		// if you are doing or is intended to do any operation such as perform cleanups
 		// after the manager stops then its usage might be unsafe.
 		// LeaderElectionReleaseOnCancel: true,
-		Cache: cache.Options{
-			ByObject: map[client.Object]cache.ByObject{
-				&appsv1.Deployment{}: {
-					Namespaces: map[string]cache.Config{
-						namespace: {},
-					},
-				},
-				&corev1.Service{}: {
-					Namespaces: map[string]cache.Config{
-						namespace: {},
-					},
-				},
-				&networkingv1.NetworkPolicy{}: {
-					Namespaces: map[string]cache.Config{
-						namespace: {},
-					},
-				},
-			},
-		},
+		Cache: cacheOptions,
 	})
 	if err != nil {
 		setupLog.Error(err, "unable to start manager")
