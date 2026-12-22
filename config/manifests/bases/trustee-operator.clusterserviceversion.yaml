@@ -65,7 +65,7 @@ spec:
     name: Confidential Containers Community
     url: https://github.com/confidential-containers
   relatedImages:
-  - image: registry.redhat.io/build-of-trustee/trustee-console-plugin-rhel9@sha256:ccc2dff61bcdb54a8a78c9bfecf93ebb8f11a88a67d8d398fdcdfe9c4bad1fee
+  - image: registry.redhat.io/build-of-trustee/trustee-console-plugin-rhel9@sha256:9461d074de0bd0ad0159278d6098329cc70aaa636ff0b2b37d7b891492136c85
     name: trustee-console-plugin
   replaces: trustee-operator.v1.2.1
   version: 1.3.0
