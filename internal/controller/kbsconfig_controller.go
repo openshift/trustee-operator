@@ -86,6 +86,20 @@ type KbsConfigReconciler struct {
 func (r *KbsConfigReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
 	r.log.Info("Reconciling KbsConfig", "name", req.Name, "namespace", req.Namespace)
 
+	// SECURITY: KbsConfig is only supported in the operator namespace. The
+	// controller reads Secrets and ConfigMaps from its own namespace with its
+	// own elevated privileges and mounts them into the KBS pod. Reconciling a
+	// KbsConfig from another namespace would therefore let a namespace tenant
+	// broker the operator's Secrets or mutate its ConfigMaps.
+	if r.namespace == "" {
+		r.namespace = KbsOperatorNamespace
+	}
+	if req.Namespace != r.namespace {
+		r.log.Info("Ignoring KbsConfig outside the operator namespace",
+			"kbsConfig.Namespace", req.Namespace, "operatorNamespace", r.namespace)
+		return ctrl.Result{}, nil
+	}
+
 	// Get the KbsConfig instance
 	r.kbsConfig = &confidentialcontainersorgv1alpha1.KbsConfig{}
 	err := r.Get(ctx, req.NamespacedName, r.kbsConfig)
@@ -127,6 +141,14 @@ func (r *KbsConfigReconciler) Reconcile(ctx context.Context, req ctrl.Request) (
 			r.log.Info("Failed to update KbsConfig after removing kbsFinalizer", "err", err)
 			return ctrl.Result{}, err
 		}
+		return ctrl.Result{}, nil
+	}
+
+	// Defense in depth: the namespace guard above already rejects foreign
+	// requests, but never act on a cached object from another namespace either.
+	if r.kbsConfig.Namespace != r.namespace {
+		r.log.Info("Ignoring KbsConfig whose namespace does not match the operator namespace",
+			"kbsConfig.Namespace", r.kbsConfig.Namespace, "operatorNamespace", r.namespace)
 		return ctrl.Result{}, nil
 	}
 
