@@ -96,7 +96,7 @@ spec:
         - name: RVPS_IMAGE_NAME
           value: ghcr.io/confidential-containers/staged-images/rvps:latest
         - name: CONSOLE_PLUGIN_IMAGE
-          value: registry.redhat.io/build-of-trustee/trustee-console-plugin-rhel9@sha256:9461d074de0bd0ad0159278d6098329cc70aaa636ff0b2b37d7b891492136c85
+          value: registry.redhat.io/build-of-trustee/trustee-console-plugin-rhel9@sha256:670bb50a5af1b136b4e4fa8d448670a3ad75bb6b93b96288ef8d79aee3b681fe
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
