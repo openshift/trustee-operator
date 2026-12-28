@@ -31,9 +31,7 @@ import (
 	operatorv1 "github.com/openshift/api/operator/v1"
 	routev1 "github.com/openshift/api/route/v1"
 	openshifttls "github.com/openshift/controller-runtime-common/pkg/tls"
-	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
-	networkingv1 "k8s.io/api/networking/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
@@ -197,23 +195,17 @@ func main() {
 		// if you are doing or is intended to do any operation such as perform cleanups
 		// after the manager stops then its usage might be unsafe.
 		// LeaderElectionReleaseOnCancel: true,
+		// Restrict all namespaced informers to the namespace the operator runs
+		// in. This covers ConfigMaps, Secrets, PVCs, the operator CRs, and the
+		// unstructured ClusterServiceVersion watched by the console plugin
+		// controller. Without it, the CSV informer lists and caches every CSV
+		// in every namespace (OLM copies AllNamespaces CSVs into each
+		// namespace), which can exhaust memory on large clusters. Cluster-scoped
+		// objects (ConsolePlugin, APIServer, Console, Namespace) are still
+		// cached cluster-wide.
 		Cache: cache.Options{
-			ByObject: map[client.Object]cache.ByObject{
-				&appsv1.Deployment{}: {
-					Namespaces: map[string]cache.Config{
-						namespace: {},
-					},
-				},
-				&corev1.Service{}: {
-					Namespaces: map[string]cache.Config{
-						namespace: {},
-					},
-				},
-				&networkingv1.NetworkPolicy{}: {
-					Namespaces: map[string]cache.Config{
-						namespace: {},
-					},
-				},
+			DefaultNamespaces: map[string]cache.Config{
+				namespace: {},
 			},
 		},
 	})
